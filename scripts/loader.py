@@ -116,6 +116,10 @@ AGGREGATE_SENTINELS: frozenset[str] = frozenset(
         "Redacted and Consolidated 20 Ballots",  # 2025 Coordinated
         "Redacted and Consolidated 9 Ballots",  # 2026 Primary
         "Redacted and Consolidated 23 Ballots",  # 2026 Primary
+        # 2026 General counts ballot *cards* (sheets) in a two-sheet election.
+        "Redacted and Consolidated 10 Ballot Cards",  # 2026 General
+        "Redacted and Consolidated 12 Ballot Cards",  # 2026 General
+        "Redacted and Consolidated 13 Ballot Cards",  # 2026 General
     }
 )
 """``CvrNumber`` strings observed on **aggregate** rows: one row summing the

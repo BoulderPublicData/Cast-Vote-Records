@@ -2,6 +2,21 @@
 
 Per-vintage notes on the underlying CVR files and any pipeline changes required to handle them.
 
+## 0.6.0: the 2026 General CVR
+
+* **New election: 2026 General** (`2026-General-CVR.xlsx`, posted on the County's [results page](https://bouldercounty.gov/elections/results/) as `Redacted-2026G-CVR-Public.xlsx`, December 2026; 98.4 MB).
+  * **Rows:** 354,314 rows → 354,305 ballot sheets after 9 aggregate rows → **183,568 per-voter rows**.
+  * **Sheets:** a two-sheet ballot in 28 of 29 styles: 170,737 two-sheet voters, 461 of them merged back page first.
+  * **Clusters:** 48,935 City of Boulder voters in 9 clusters; the figure now has ten panels.
+* **Redacted sheets in a two-sheet election.** The County redacted 12,236 sheets (`Redacted`). 12,187 of them are in two-sheet styles. They have no scan position, so they cannot be paired with the voter's other sheet and each stays a one-sheet row. The per-voter row count therefore overstates voters by roughly 6,100 (the County's Summary of Votes reports 177,316 ballots in the U.S. Senate race). `n_redacted_in_multisheet_styles`, 0 in every earlier file, is 12,187 here. README, AGENTS and methodology say to treat these rows as sheets.
+* **New aggregate labels**, "Redacted and Consolidated N Ballot Cards", were added to `AGGREGATE_SENTINELS`. Their `n_ballots` is a count of ballot cards (sheets), 97 in all, not of ballots.
+* **Checks:**
+  * `reconcile` is ok for all fourteen elections.
+  * Against Election-Results' 2026 General Statement of Votes, kept plus aggregate marks are exact on all 101 matched choices, and the 11 existing exceptions still apply.
+  * An independent recount of the raw file gives the same rows, aggregates, redacted sheets, two-sheet voters and back-first merges.
+  * No contest in any of the fourteen files exceeds its Vote For limit (47.7 million contest-ballots).
+  * The thirteen earlier per-voter CSVs, side tables and cluster files are byte-identical.
+
 ## 0.5.0: aggregate side tables, a failing SoV check, three more County files
 
 * **Aggregate rows are published, not discarded (#33).** The rows in which the County summed several ballots for privacy stay out of the per-voter CSVs (a row is not a voter), but are now written to `data/processed/cast-vote-records/<election>-aggregate-rows.csv`: 330 rows across twelve elections (none in the 2024 Presidential Primary). Each keeps its marks as counts, the same contest columns as the per-voter CSV, its `CvrNumber` label, `_ID/n_ballots` when the label gives a count (2017: 249 ballots in 23 rows; 2018 Primary: 374 in 27; 2025: 48 in 3; 2026 Primary: 68 in 5), `_ID/aggregate_rule` and `_ID/aggregate = True`. `_summary.csv` gains `n_aggregate_rows_with_count`, `n_aggregate_ballots_labelled` and `n_aggregate_marks`; `provenance.csv` gains `aggregate_rows_path`. Without them, per-contest totals sit 1–3% under the official count.

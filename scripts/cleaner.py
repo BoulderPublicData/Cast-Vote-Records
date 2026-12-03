@@ -300,6 +300,9 @@ def aggregate_ballot_count(label: object) -> int | None:
       the number of entries;
     * ``"Redacted and Consolidated N Ballots"`` (2025 Coordinated, 2026
       Primary): ``N``;
+    * ``"Redacted and Consolidated N Ballot Cards"`` (2026 General): ``N``,
+      a count of ballot **cards** (sheets), not ballots: the 2026 General is
+      a two-sheet election, so one ballot can be two cards;
     * anything else (``"Redacted & Aggregated"``, ``NaN``, ``"DS-01"``):
       ``None``, because the row does not say.
     """

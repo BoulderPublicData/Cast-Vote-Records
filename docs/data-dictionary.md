@@ -39,7 +39,7 @@ Format: ``<contest name>::<choice name>``.
 
 Cells are written as integers (`1`/`0`, nullable `Int8` in pandas), never `1.0`/`0.0`. Any other value fails `scripts.schema.validate_contest_columns`.
 
-**Nuance.** What the CSV stores as `1` is `HasIndication` after the voting system's contest rules, not the raw mark. No contest in any of the thirteen processed files (about 39 million contest-ballots) has more marks than its "Vote For" limit, so an overvoted contest appears to be exported as all `0`s and cannot be told apart from an undervote. Analyses sensitive to invalidated marks need either the *original* or the *modified* (post-adjudication) snapshot, neither of which Boulder publishes in the redacted archive.
+**Nuance.** What the CSV stores as `1` is `HasIndication` after the voting system's contest rules, not the raw mark. No contest in any of the fourteen processed files (about 48 million contest-ballots) has more marks than its "Vote For" limit, so an overvoted contest appears to be exported as all `0`s and cannot be told apart from an undervote. Analyses sensitive to invalidated marks need either the *original* or the *modified* (post-adjudication) snapshot, neither of which Boulder publishes in the redacted archive.
 
 The `NaN`-vs-`0` distinction matters for undervote analysis: an *undervote* is `0` (eligible, left blank), vs. *not eligible* (`NaN`). The clustering pipeline collapses `NaN → 0` for embedding; analyses where the distinction matters should preserve it from the wide CSV.
 
@@ -54,7 +54,7 @@ The contest columns are the per-voter CSV's, in the same order, so `pd.concat([v
 | `_ID/CvrNumber` | string | The County's label, as published: `Redacted and Consolidated 18 Ballots`, `Redacted & Aggregated`, `Redacted and Aggregated - A cards`, the comma-separated list of summed CVR numbers (2017, 2018 Primary), a style code (2021 `DS-01`), or blank (2019–2022). |
 | `_ID/TabulatorNum` … `_ID/BallotType` | string | The County file's other ID columns, as published. Usually blank except `BallotType` (and `CountingGroup` / `PrecinctPortion` where present). |
 | `_ID/aggregate_id` | string | `aggregate-NNN`, numbered in the County's file order. Unique within an election. |
-| `_ID/n_ballots` | int or blank | Ballots summed into the row, when the label says: the number of CVR numbers in a 2017/2018 list, or `N` in "Consolidated N Ballots" (2025 Coordinated, 2026 Primary). Blank when the label gives no count (2019–2024). |
+| `_ID/n_ballots` | int or blank | Ballots summed into the row, when the label says: the number of CVR numbers in a 2017/2018 list, or `N` in "Consolidated N Ballots" (2025 Coordinated, 2026 Primary). **2026 General:** `N` in "Consolidated N Ballot Cards" counts ballot *cards* (sheets) of a two-sheet ballot, not ballots. Blank when the label gives no count (2019–2024). |
 | `_ID/aggregate_rule` | string | Why the row is an aggregate: `label` (contains "Consolidated"/"Aggregated"), `cvr_list` (a list of CVR numbers) or `values` (a contest cell > 1, the only sign on the blank-label 2019–2022 rows). The first rule that matches, in that order. |
 | `_ID/aggregate` | bool | Always `True`: the flag that tells these rows apart after a concat with the per-voter CSV. |
 | `<contest>::<choice>` | int or blank | Marks summed over the row's ballots. |

@@ -135,6 +135,16 @@
     "xlsx_created": "2025-11-19T00:01:27Z",
     "xlsx_modified": "2025-12-02T00:48:20Z"
   },
+  "2026-General-CVR.xlsx": {
+    "first_committed_at": "",
+    "obtained_at": "",
+    "retrieved_at": "2026-12-03T22:15:14Z",
+    "sha256": "db4c97b0a83736667cb953acd0f531674fa9bf1cb09b11bb29403fa181c7247f",
+    "size": 98439356,
+    "source_last_modified": "2026-12-03T21:12:13Z",
+    "xlsx_created": "2026-11-24T16:10:40Z",
+    "xlsx_modified": "2026-12-03T21:05:47Z"
+  },
   "2026-Primary-CVR.xlsx": {
     "first_committed_at": "2026-11-10T13:52:33Z",
     "obtained_at": "",
