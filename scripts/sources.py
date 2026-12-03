@@ -288,6 +288,19 @@ SOURCES: tuple[CvrSource, ...] = (
             "analyses skip it). Countywide rows retained."
         ),
     ),
+    CvrSource(
+        "2026-general",
+        2026,
+        "general",
+        "2026-General-CVR.xlsx",
+        public_url="https://assets.bouldercounty.gov/wp-content/uploads/2026/12/Redacted-2026G-CVR-Public.xlsx",
+        source_page="https://bouldercounty.gov/elections/results/",
+        notes=(
+            "General election (2026-11-03), posted December 2026 as "
+            "Redacted-2026G-CVR-Public.xlsx on the County's current results page. "
+            "Includes the ranked-choice City of Boulder mayoral race."
+        ),
+    ),
 )
 
 
