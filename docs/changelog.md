@@ -2,6 +2,16 @@
 
 Per-vintage notes on the underlying CVR files and any pipeline changes required to handle them.
 
+## 0.7.0: saved UMAP coordinates, one figure per election
+
+* **UMAP coordinates are saved and reused.** `clusters.ipynb` writes `data/processed/clusters/<election>-umap-embeddings.csv` for each clustered election: `_ID/voter_id`, the 10-D clustering coordinates (`cluster_umap_0`…`cluster_umap_9`) and the 2-D plot coordinates (`umap_x`, `umap_y`). Values are float32 at shortest exact precision, and the notebook checks that each file reads back bit for bit before going on (10 files, 54 MB, LFS). On the next run it reuses a file when its `umap_cache_key` in `provenance.csv` still matches. The key is a SHA-256 over the vote matrix's own hash, the seed, the UMAP parameters and the numpy, scikit-learn, umap-learn, pynndescent and numba versions. Otherwise it re-embeds that election. `CVR_RECOMPUTE_UMAP=1` forces a re-embed of every election. HDBSCAN, the profiles and the figures are always recomputed. A rerun with nothing changed now takes about 1 minute instead of 27.
+* **One PNG per election.** `data/processed/clusters/<election>-umap-clusters.png` is each small-multiples panel on its own, larger, with the same colors, cluster ids and legend (10 files).
+* **Provenance** gains rows for both new file types and two columns, `umap_cache_key` and `umap_source` (`computed` or `reused`).
+* **Checks:**
+  * A full run (1,639 s) computed all ten embeddings. Every `-ballots-with-clusters.csv`, `-cluster-profiles.csv` and the small-multiples PNG are byte-identical to 0.6.0.
+  * A second run reused all ten (58 s), and every output was byte-identical to the first run's; in `provenance.csv` only `generated_at` and `umap_source` changed.
+  * The committed provenance is from the first run, so it says `computed`.
+
 ## 0.6.0: the 2026 General CVR
 
 * **New election: 2026 General** (`2026-General-CVR.xlsx`, posted on the County's [results page](https://bouldercounty.gov/elections/results/) as `Redacted-2026G-CVR-Public.xlsx`, December 2026; 98.4 MB).
