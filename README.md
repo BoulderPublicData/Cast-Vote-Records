@@ -61,6 +61,8 @@ Cell values: `1` = the scanner detected a mark in the bubble; `0` = the bubble w
 * `data/processed/clusters/<election>-ballots-with-clusters.csv`: the City of Boulder voters of that election, with a `cluster` column (`-1` = noise, i.e. not in any cluster) and the 2-D plot coordinates `umap_x`, `umap_y`. Join to the per-voter CSV on `_ID/voter_id`.
 * `data/processed/clusters/<election>-cluster-profiles.csv`: one row per cluster; `n_ballots` (the number of voters in the cluster), then the share of the cluster's eligible voters who marked each choice.
 * `data/processed/clusters/city-of-boulder-cluster-smallmultiples.png`: the figure below.
+* `data/processed/clusters/<election>-umap-embeddings.csv`: every voter's UMAP coordinates, both the 10-D ones HDBSCAN clusters (`cluster_umap_0`…`cluster_umap_9`) and the 2-D plot ones (`umap_x`, `umap_y`). The notebook reuses them instead of re-running UMAP when its input, seed, parameters and packages are unchanged.
+* `data/processed/clusters/<election>-umap-clusters.png`: one panel of that figure on its own, larger, with the same colors, cluster ids and legend (one per clustered election).
 * `data/processed/clusters/provenance.csv`: for every derived file, the SHA-256 of the input CSV and of the output, the random seed, the parameters, and the package versions.
 
 The primaries (2018, 2024 Presidential, 2024 and 2026) have no City of Boulder contests, so they have no cluster files. Redacted ballots are left out of the clustering.
@@ -176,7 +178,7 @@ Please cite the release or commit you used. Machine-readable citation metadata i
   author  = {Keegan, Brian C.},
   title   = {Boulder County Cast Vote Records, 2017--2026},
   year    = {2026},
-  version = {0.6.0},
+  version = {0.7.0},
   url     = {https://github.com/BoulderPublicData/Cast-Vote-Records},
   note    = {Compiled from publicly posted and CORA-disclosed Dominion CVR exports by the Boulder County Clerk and Recorder. Cite the commit hash you used.}
 }

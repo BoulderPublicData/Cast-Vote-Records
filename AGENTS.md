@@ -42,13 +42,14 @@ Run the cheapest check that can catch a mistake in what you changed, and say in 
 | `scripts/reconcile.py` SoV check, `data/lookups/sov-exceptions.csv` | + `pipeline reconcile --sov …` against Election-Results main (CI's target) | ~3 min |
 | `loader.py`, `cleaner.py`, `sources.py`, `data/original/` | + full `pipeline` (or `clean -e <key>` while iterating, ~15 s–3 min per election), then `reconcile --sov …` | ~15 min |
 | paths, keys or file names only (renames) | + the notebook's load and write cells on the new paths (smoke test) | ~2 min |
-| cluster inputs, `clusters.ipynb` logic, UMAP/HDBSCAN parameters | + one full `nbconvert --execute`; a second run only to prove reproducibility after changing seeds or parameters | 20–30 min |
+| `clusters.ipynb` plots, profiles, HDBSCAN parameters (UMAP's input unchanged) | + one `nbconvert --execute`; it reuses the saved UMAP coordinates (`UMAP reused` in the log) | ~2 min |
+| cluster inputs, the vote matrix, UMAP parameters or packages | + one full `nbconvert --execute`, which re-embeds the elections whose UMAP cache key changed; a second run to prove reproducibility after changing seeds or parameters (`CVR_RECOMPUTE_UMAP=1`) | 20–30 min |
 
 The per-voter CSVs should come out byte-identical whenever a change isn't meant to move counts; compare hashes before and after rather than re-reading the data.
 
 ## Long runs
 
-The full pipeline (~15 min) and `clusters.ipynb` (20–30 min) rewrite tracked files as they go. If a commit-on-stop hook or file watcher is active, don't run them inside the working tree. Run them against a copy and commit once at the end, so a half-finished `data/` is never committed and new facts arriving mid-run don't force a restart:
+The full pipeline (~15 min) and `clusters.ipynb` (20–30 min when it re-embeds) rewrite tracked files as they go. If a commit-on-stop hook or file watcher is active, don't run them inside the working tree. Run them against a copy and commit once at the end, so a half-finished `data/` is never committed and new facts arriving mid-run don't force a restart:
 
 ```bash
 mkdir -p /tmp/cvr && cp -r data /tmp/cvr/
@@ -89,7 +90,7 @@ cp -r /tmp/cvr/data/. data/ && git add data && git commit
 | `docs/variables.{md,csv}` | Auto-generated column profile (do not hand-edit) |
 | `data/original/` | LFS-tracked source xlsx + `manifest.json` |
 | `data/processed/cast-vote-records/` | LFS-tracked per-voter CSVs `{year}-{type}-county-wide-by-voter.csv`, aggregate side tables `{year}-{type}-aggregate-rows.csv` (elections with aggregates only) + `_summary.csv` + `provenance.csv` |
-| `data/processed/clusters/` | LFS-tracked `clusters.ipynb` outputs (`{key}-ballots-with-clusters.csv`, `{key}-cluster-profiles.csv`, the small-multiples PNG) + `provenance.csv` |
+| `data/processed/clusters/` | LFS-tracked `clusters.ipynb` outputs (`{key}-ballots-with-clusters.csv`, `{key}-cluster-profiles.csv`, `{key}-umap-embeddings.csv`, `{key}-umap-clusters.png`, the small-multiples PNG) + `provenance.csv` |
 | `data/processed/` (root) | `cast_vote_records.db` + `metadata.yaml` when `publish build` runs (not committed) |
 | `data/audit/` | Latest `summary.md` and `reconcile.md` (committed); per-run timestamped copies (gitignored) |
 | `data/lookups/` | Small reviewed tables, plain git (not LFS): `sov-exceptions.csv` (election, contest, choice, expected Δ, reason, evidence, when to remove) |
