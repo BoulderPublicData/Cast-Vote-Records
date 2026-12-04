@@ -89,7 +89,7 @@ cp -r /tmp/cvr/data/. data/ && git add data && git commit
 | `docs/variables.{md,csv}` | Auto-generated column profile (do not hand-edit) |
 | `data/original/` | LFS-tracked source xlsx + `manifest.json` |
 | `data/processed/cast-vote-records/` | LFS-tracked per-voter CSVs `{year}-{type}-county-wide-by-voter.csv`, aggregate side tables `{year}-{type}-aggregate-rows.csv` (elections with aggregates only) + `_summary.csv` + `provenance.csv` |
-| `data/processed/clusters/` | LFS-tracked `clusters.ipynb` outputs (`{key}-ballots-with-clusters.csv`, `{key}-cluster-profiles.csv`, the small-multiples PNG) + `provenance.csv` |
+| `data/processed/clusters/` | LFS-tracked `clusters.ipynb` outputs (`{key}-ballots-with-clusters.csv`, `{key}-cluster-profiles.csv`, `{key}-umap-clusters.png`, the small-multiples PNG) + `provenance.csv` |
 | `data/processed/` (root) | `cast_vote_records.db` + `metadata.yaml` when `publish build` runs (not committed) |
 | `data/audit/` | Latest `summary.md` and `reconcile.md` (committed); per-run timestamped copies (gitignored) |
 | `data/lookups/` | Small reviewed tables, plain git (not LFS): `sov-exceptions.csv` (election, contest, choice, expected Δ, reason, evidence, when to remove) |

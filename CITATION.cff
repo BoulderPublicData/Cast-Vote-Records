@@ -16,8 +16,8 @@ authors:
   - family-names: Keegan
     given-names: Brian C.
     website: "http://www.brianckeegan.com"
-version: 0.6.0
-date-released: "2026-12-03"
+version: 0.6.1
+date-released: "2026-12-04"
 repository-code: "https://github.com/BoulderPublicData/Cast-Vote-Records"
 url: "https://github.com/BoulderPublicData/Cast-Vote-Records"
 license: CC-BY-4.0
